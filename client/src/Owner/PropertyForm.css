@@ -1,0 +1,100 @@
+/* Scoped styles for PropertyForm: interaction-deferred validation and focus treatments */
+
+.property-form-field .field-error {
+  display: none;
+}
+
+.property-form-control:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #b91c1c;
+  background-color: #fef2f2;
+}
+
+.property-form-control:is(:user-invalid, .user-invalid-fallback):focus-visible {
+  outline: 2px solid #b91c1c;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(185, 28, 28, 0.14);
+}
+
+.property-form-field:has(.property-form-control:is(:user-invalid, .user-invalid-fallback)) .field-error {
+  display: flex;
+}
+
+.property-form-control:is(:user-valid, .user-valid-fallback):not([data-optional="true"]) {
+  border-color: #0f766e;
+}
+
+/* Remove number input spinner clutter on desktop while keeping keyboard arrows functional */
+.property-form-control[type="number"]::-webkit-inner-spin-button,
+.property-form-control[type="number"]::-webkit-outer-spin-button {
+  opacity: 0.45;
+}
+
+/* Accessible visually hidden helper that stays in the accessibility tree */
+.pf-visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Smooth fieldset reset so legend renders crisply inside card headers */
+.property-form-card {
+  border: 1px solid #e5ddd0;
+  min-inline-size: 0;
+}
+
+.property-form-legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+}
+
+.property-form-body {
+  clear: both;
+}
+
+/* Progress bar styling */
+.pf-progress {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 0.5rem;
+  border: none;
+  border-radius: 9999px;
+  overflow: hidden;
+  background-color: #ede6d8;
+}
+
+.pf-progress::-webkit-progress-bar {
+  background-color: #ede6d8;
+  border-radius: 9999px;
+}
+
+.pf-progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #0f766e 0%, #3aa39f 100%);
+  border-radius: 9999px;
+  transition: width 250ms ease;
+}
+
+.pf-progress::-moz-progress-bar {
+  background: linear-gradient(90deg, #0f766e 0%, #3aa39f 100%);
+  border-radius: 9999px;
+  transition: width 250ms ease;
+}
+
+/* Ensure anchor jumps leave room below the sticky navbar */
+.property-form-card[id] {
+  scroll-margin-top: 7rem;
+}
+
+/* Better touch targets on coarse pointer devices */
+@media (pointer: coarse) {
+  .property-form-control:not(textarea) {
+    min-height: 52px;
+  }
+}
