@@ -1,0 +1,125 @@
+/* Scoped styles for the Tenant discovery experience */
+
+/* Native <dialog> modal scroll containment & backdrop polish */
+.tenant-dialog:modal {
+  overscroll-behavior: contain;
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: none;
+  max-height: none;
+}
+
+.tenant-dialog::backdrop {
+  background: rgba(28, 25, 23, 0.58);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Centered modal dialogs (Map, Owner details, VR Tour) */
+.tenant-modal-dialog[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 1rem;
+  animation: tenant-fade-in 180ms ease-out;
+}
+
+/* Fullscreen VR tour modal */
+.tenant-vr-dialog[open] {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  background: #0c0a09;
+  animation: tenant-fade-in 180ms ease-out;
+}
+
+/* Slide-over Watchlist drawer */
+.tenant-drawer-dialog {
+  margin: 0;
+  margin-left: auto;
+  height: 100dvh;
+  width: min(92vw, 420px);
+  padding: 0;
+  background: transparent;
+}
+
+.tenant-drawer-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: tenant-slide-in 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes tenant-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tenant-slide-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes tenant-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tenant-card-animate {
+  animation: tenant-card-enter 280ms ease-out both;
+}
+
+/* Subtle horizontal scrollbar hiding for pill strips on mobile */
+.tenant-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tenant-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Clean custom scrollbar inside the Watchlist drawer */
+.tenant-drawer-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tenant-drawer-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tenant-drawer-scroll::-webkit-scrollbar-thumb {
+  background-color: #d6cfc2;
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tenant-modal-dialog[open],
+  .tenant-vr-dialog[open],
+  .tenant-drawer-dialog[open],
+  .tenant-card-animate {
+    animation: none;
+  }
+}
