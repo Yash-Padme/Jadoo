@@ -1,6 +1,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
+import { apiUrl } from '../config/api';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
@@ -23,7 +24,7 @@ function AiChatWidget() {
   useEffect(() => {
     const fetchHistory = async () => {
       try {
-        const response = await fetch(`https://jadoo-ar-vr-real-estate-platform.onrender.com/api/v1/ai/history` ||`http://localhost:8000/api/v1/ai/history`, {
+        const response = await fetch(apiUrl('/api/v1/ai/history'), {
           headers: { Authorization: `Bearer ${token}` }
         });
         const res = await response.json();
@@ -56,7 +57,7 @@ function AiChatWidget() {
 
     try {
       // 1. Fetch shortlist (lekin ab agar khali hogi toh app rukegi nahi)
-      const shortlistRes = await fetch(`https://jadoo-ar-vr-real-estate-platform.onrender.com/api/v1/shortlist` ||`http://localhost:8000/api/v1/shortlist`, {
+      const shortlistRes = await fetch(apiUrl('/api/v1/shortlist'), {
         headers: { Authorization: `Bearer ${token}` }
       });
       const shortlistData = await shortlistRes.json();
@@ -65,7 +66,7 @@ function AiChatWidget() {
       // REMOVED THE RESTRICTION BLOCK HERE
 
       // 2. Query Gemini
-      const response = await fetch( `https://jadoo-ar-vr-real-estate-platform.onrender.com/api/v1/ai/chat` || `http://localhost:8000/api/v1/ai/chat`, {
+      const response = await fetch(apiUrl('/api/v1/ai/chat'), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

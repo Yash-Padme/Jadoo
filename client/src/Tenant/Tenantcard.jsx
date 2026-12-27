@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Panorama from "../PanaromaViewer/Panaroma";
 import DynamicGoogleMap from "../components/Map";
 import { useAuth } from "../contexts/AuthContext";
+import { apiUrl } from "../config/api";
 import { toast } from "react-toastify";
 import {
   ListenButton,
@@ -62,10 +63,7 @@ function Tenantcard({
         return;
       }
 
-      const response = await fetch(
-        `https://jadoo-ar-vr-real-estate-platform.onrender.com/api/v1/shortlist/toggle` ||
-          `http://localhost:8000/api/v1/shortlist/toggle`,
-        {
+      const response = await fetch(apiUrl("/api/v1/shortlist/toggle"), {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

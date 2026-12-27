@@ -84,7 +84,7 @@ const getAllProperty = asyncHandler(async (req, res) => {
   let properties = await Property.find(query).lean();
 
   if (!properties || properties.length === 0) {
-    return res.status(404).json(new ApiError(404, "Properties not found!!"));
+    return res.status(200).json(new ApiResponse(200, [], "No properties found"));
   }
 
   // Add a derived field that reflects the true monthly cost, used for budget filtering and UI display.

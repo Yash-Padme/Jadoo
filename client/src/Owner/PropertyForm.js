@@ -3,6 +3,7 @@ import bg from '../assets/Ownerbg.jpg';
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { apiUrl } from '../config/api';
 import './PropertyForm.css';
 
 const FURNISHED_OPTIONS = [
@@ -430,10 +431,7 @@ function PropertyForm() {
 
             formData.append('VRImage', selectedImage);
 
-            const response = await fetch(
-                `https://jadoo-ar-vr-real-estate-platform.onrender.com/api/v1/property/addProperty` ||
-                    `http://localhost:8000/api/v1/property/addProperty`,
-                {
+            const response = await fetch(apiUrl('/api/v1/property/addProperty'), {
                     method: 'POST',
                     crossDomain: true,
                     headers: {

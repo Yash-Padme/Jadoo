@@ -6,16 +6,18 @@ const connectDB = async () => {
   try {
     // Attempt to connect to MongoDB using the URI from environment variables.
     // The connection options specify write concern for data durability and timeout.
-    await mongoose.connect(process.env.MONGODB_URI, {
+    const connectionInstance = await mongoose.connect(process.env.MONGODB_URI, {
       writeConcern: {
         w: "majority", // Ensures write operations are acknowledged by the majority of replica set members.
         j: true,       // Ensures write operations are written to the journal.
-        wtimeout: 1000, // Sets a timeout for write concern acknowledgment in milliseconds.
+        wtimeout: 5000, // Sets a timeout for write concern acknowledgment in milliseconds.
       },
     });
 
-    // Log a success message if the connection is established.
-    console.log("MongoDB is Connected for Jadoo!!");
+    // Log the exact host and database name so it's immediately clear which DB is active.
+    console.log(
+      `MongoDB is Connected for Jadoo!! Host: ${connectionInstance.connection.host} | DB: ${connectionInstance.connection.name}`
+    );
   } catch (error) {
     // Log an error message if the connection fails.
     console.error("MongoDB connection failed:", error);

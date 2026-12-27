@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect } from "react";
+import { apiUrl } from "../config/api";
 
 export const AuthContext = createContext({});
 
@@ -21,17 +22,12 @@ export const AuthProvider = ({ children }) => {
 
   const userAuthentication = async () => {
     try {
-      // const response = await fetch(apiUrl("/api/v1/users/user"), {
-      const response = await fetch(
-        `https://jadoo-ar-vr-real-estate-platform.onrender.com/api/v1/users/user` ||
-        `http://localhost:8000/api/v1/users/user`,
-        {
-          method: "GET",
-          headers: {
-            Authorization: `${token}`,
-          },
+      const response = await fetch(apiUrl("/api/v1/users/user"), {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
         },
-      );
+      });
 
       if (response.ok) {
         const userData = await response.json();

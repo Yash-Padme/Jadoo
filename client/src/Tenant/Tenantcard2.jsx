@@ -22,16 +22,14 @@ function Tenantcard2({ viewMode = "list" }) {
   return (
     <>
       <article
-        className={`tenant-card-animate group overflow-hidden rounded-2xl border border-[#e5ddd0] bg-white font-playfair shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#cfc4b2] hover:shadow-lg ${
-          isGrid ? "flex h-full flex-col" : "flex flex-col lg:flex-row"
-        }`}
+        className={`tenant-card-animate group overflow-hidden rounded-2xl border border-[#e5ddd0] bg-white font-playfair shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#cfc4b2] hover:shadow-lg ${isGrid ? "flex h-full flex-col" : "flex flex-col lg:flex-row"
+          }`}
       >
         <div
-          className={`relative shrink-0 overflow-hidden bg-stone-200 ${
-            isGrid
-              ? "aspect-[16/10] w-full"
-              : "aspect-[16/10] w-full lg:aspect-auto lg:min-h-[290px] lg:w-[340px] xl:w-[370px]"
-          }`}
+          className={`relative shrink-0 overflow-hidden bg-stone-200 ${isGrid
+            ? "aspect-[16/10] w-full"
+            : "aspect-[16/10] w-full lg:aspect-auto lg:min-h-[290px] lg:w-[340px] xl:w-[370px]"
+            }`}
         >
           <img
             src={image}
@@ -87,9 +85,8 @@ function Tenantcard2({ viewMode = "list" }) {
             </p>
 
             <div
-              className={`mt-4 grid gap-3 rounded-xl border border-[#ece5d8] bg-[#faf7f2] p-3.5 ${
-                isGrid ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-3"
-              }`}
+              className={`mt-4 grid gap-3 rounded-xl border border-[#ece5d8] bg-[#faf7f2] p-3.5 ${isGrid ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-3"
+                }`}
             >
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-stone-500">

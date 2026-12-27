@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import img from "../assets/Tenantbg.jpeg";
 import { useAuth } from "../contexts/AuthContext";
+import { apiUrl } from "../config/api";
 import Tenantcard from "./Tenantcard";
 import Tenantcard1 from "./Tenantcard1";
 import Tenantcard2 from "./Tenantcard2";
@@ -69,10 +70,7 @@ function Tenant() {
   const getProperties = useCallback(async () => {
     setIsLoadingProperties(true);
     try {
-      const response = await fetch(
-        `https://jadoo-ar-vr-real-estate-platform.onrender.com/api/v1/property/getAllProperties` ||
-          `http://localhost:8000/api/v1/property/getAllProperties`,
-        {
+      const response = await fetch(apiUrl("/api/v1/property/getAllProperties"), {
           method: "GET",
           headers: {
             Authorization: `Bearer ${token}`,
@@ -99,10 +97,7 @@ function Tenant() {
       if (!token) return;
       if (showLoader) setIsLoadingShortlist(true);
       try {
-        const response = await fetch(
-          `https://jadoo-ar-vr-real-estate-platform.onrender.com/api/v1/shortlist` ||
-            `http://localhost:8000/api/v1/shortlist`,
-          {
+        const response = await fetch(apiUrl("/api/v1/shortlist"), {
             method: "GET",
             headers: {
               Authorization: `Bearer ${token}`,
@@ -144,10 +139,7 @@ function Tenant() {
 
   const handleToggleShortlist = async (propertyId) => {
     try {
-      const response = await fetch(
-        `https://jadoo-ar-vr-real-estate-platform.onrender.com/api/v1/shortlist/toggle` ||
-          `http://localhost:8000/api/v1/shortlist/toggle`,
-        {
+      const response = await fetch(apiUrl("/api/v1/shortlist/toggle"), {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -172,10 +164,7 @@ function Tenant() {
 
   const handleRemoveFromShortlist = async (propertyId) => {
     try {
-      const response = await fetch(
-        `https://jadoo-ar-vr-real-estate-platform.onrender.com/api/v1/shortlist/toggle` ||
-          `http://localhost:8000/api/v1/shortlist/toggle`,
-        {
+      const response = await fetch(apiUrl("/api/v1/shortlist/toggle"), {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
