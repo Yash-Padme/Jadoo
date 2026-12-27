@@ -218,7 +218,7 @@ function Tenantcard1({ viewMode = "list" }) {
         ariaLabel="360 degree virtual tour of IIIT Gwalior"
         variant="vr"
       >
-        <div className="relative h-screen w-screen bg-stone-950">
+        <div className="relative h-full w-full overflow-hidden bg-stone-950">
           <Panorama VRImage={image} />
           <div className="pointer-events-none absolute left-4 right-4 top-4 z-[10000] flex items-center justify-between">
             <button

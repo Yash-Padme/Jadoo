@@ -485,7 +485,7 @@ function Tenantcard({
           ariaLabel={`360 degree virtual tour of ${headingText}`}
           variant="vr"
         >
-          <div className="relative h-screen w-screen bg-stone-950">
+          <div className="relative h-full w-full overflow-hidden bg-stone-950">
             <Panorama VRImage={props.VRImage} />
             <div className="absolute left-4 right-4 top-4 z-[10000] flex items-center justify-between gap-3 pointer-events-none">
               <button
